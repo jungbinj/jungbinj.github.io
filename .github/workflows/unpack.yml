@@ -1,0 +1,22 @@
+name: Unpack site
+on:
+  push:
+    paths: [portfolio-site.dat]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -oq portfolio-site.dat
+          test -f _layouts/default.html
+          ! grep -rq 'include note.html text' _projects about.md
+          git rm -q --cached portfolio-site.dat
+          rm portfolio-site.dat
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -qm "Add full site"
+          git push
