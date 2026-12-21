@@ -1,0 +1,3 @@
+{% if include.chart %}<figure>{% capture f %}figures/{{ include.chart }}.svg{% endcapture %}{% include {{ f }} %}<figcaption>{{ include.caption }}</figcaption></figure>
+{% elsif include.image %}<figure><img src="{{ include.image | prepend: '/assets/img/' | relative_url }}" alt="{{ include.alt | default: include.caption }}"><figcaption>{{ include.caption }}</figcaption></figure>
+{% elsif site.show_notes %}<figure class="need"><div><b>Image needed</b><span>{{ include.need }}</span></div></figure>{% endif %}

@@ -1,6 +1,5 @@
 # DRAFT NOTES: true shows the dashed "to do" boxes, false hides them.
-# Set this to false before you share the site.
-show_notes: true
+show_notes: false
 
 title: Jungbin Jin
 description: Industrial and operations engineering student at the University of Michigan. Optimization, simulation and SQL projects, with the logic explained.

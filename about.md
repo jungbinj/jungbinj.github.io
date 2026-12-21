@@ -14,8 +14,6 @@ In my first semester I took an engineering course built around healthcare. Our t
 
 I am interested in roles that connect operations, data and decision-making, including operations research, consulting, analytics and technology.
 
-{% include note.html text="This is your story, so make it sound like you. Why industrial engineering? What was school in Tokyo like? What do you do outside class?" %}
-
 {% if site.data.experience and site.data.experience.size > 0 %}
 ## Experience
 

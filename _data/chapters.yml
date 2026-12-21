@@ -1,0 +1,11 @@
+# The home page tells your story in these chapters, top to bottom.
+# Each project joins a chapter with "chapter: <id>" at the top of its file.
+- id: early
+  title: Early work
+  text: Object-oriented programming and algorithm analysis, completed in 2025 before university.
+- id: engr
+  title: First semester at Michigan
+  text: Coursework in healthcare engineering, covering research, optimization and simulation.
+- id: own
+  title: Independent projects
+  text: Self-directed work in data engineering and software development.

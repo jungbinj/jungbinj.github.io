@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% assign all = site.projects | sort: "order" %}{% for p in all %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+{% assign ni = i | plus: 1 %}{% assign next = all[ni] %}{% if i > 0 %}{% assign pi = i | minus: 1 %}{% assign prev = all[pi] %}{% endif %}
+{% include fx.html ref=page.ref formula=page.formula %}
+<article class="post">
+<header class="head wrap">
+<h1>{{ page.title }}</h1>
+<p class="lede">{{ page.summary }}</p>
+<dl class="cells"><div><dt>Made</dt><dd>{{ page.when }}</dd></div><div><dt>Team</dt><dd>{{ page.who }}</dd></div><div><dt>Tools</dt><dd>{{ page.tools | join: ", " }}</dd></div><div class="hit"><dt>Result</dt><dd><b>{{ page.number }}</b> {{ page.finding }}</dd></div></dl>
+{% if page.links %}<p class="links">{% for l in page.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}</p>{% endif %}
+</header>
+<div class="cols wrap"><nav class="toc" aria-label="On this page"></nav>
+<div class="body">
+{{ content }}
+</div></div>
+<nav class="nextprev" aria-label="More projects"><div class="wrap">
+{% if prev %}<a href="{{ prev.url | relative_url }}"><span>Before this</span>{{ prev.title }}</a>{% else %}<i></i>{% endif %}
+{% if next %}<a href="{{ next.url | relative_url }}"><span>After this</span>{{ next.title }}</a>{% endif %}
+</div></nav>
+</article>
