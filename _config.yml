@@ -1,0 +1,21 @@
+# DRAFT NOTES: true shows the dashed "to do" boxes, false hides them.
+# Set this to false before you share the site.
+show_notes: true
+
+title: Jungbin Jin
+description: Industrial and operations engineering student at the University of Michigan. Optimization, simulation and SQL projects, with the logic explained.
+github: https://github.com/jungbinj
+linkedin: https://www.linkedin.com/in/jungbin-jin
+email: ""            # leave empty to keep it off the site
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+
+markdown: kramdown
+highlighter: rouge
+exclude: [README.md, templates]

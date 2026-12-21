@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% assign all = site.projects | sort: "order" %}
+<section class="hero wrap">
+<h1>Jungbin Jin</h1>
+<p class="lede">Industrial and Operations Engineering student at the University of Michigan, working in optimization, simulation and data analysis.</p>
+<p class="acts"><a class="btn" href="#work">View projects</a><a class="btn quiet" href="{{ '/about/' | relative_url }}">About me</a></p>
+</section>
+<div id="work" class="wrap">
+{% for c in site.data.chapters %}
+<section class="chapter">
+<header><h2>{{ c.title }}</h2><p>{{ c.text }}</p></header>
+{% for p in all %}{% if p.chapter == c.id %}
+<article class="item">
+<div><p class="when">{{ p.when }}</p>
+<h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+<p class="sum">{{ p.summary }}</p>
+<span class="more" aria-hidden="true">Read case study</span></div>
+<div class="thumb" aria-hidden="true">{% if p.cover %}<img src="{{ p.cover | prepend: '/assets/img/' | relative_url }}" alt="">{% elsif p.chart %}{% capture f %}figures/{{ p.thumb | default: p.chart }}.svg{% endcapture %}{% include {{ f }} %}{% endif %}</div>
+</article>
+{% endif %}{% endfor %}
+</section>
+{% endfor %}
+</div>

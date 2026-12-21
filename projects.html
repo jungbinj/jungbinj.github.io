@@ -1,0 +1,18 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+summary: All projects in a searchable SQL table.
+---
+{% assign all = site.projects | sort: "order" %}
+<section class="ask wrap">
+<h1>Projects</h1>
+<p class="lede">Select a project to read its case study. The buttons below filter the table, and the SQL editor accepts custom queries.</p>
+<div class="presets" role="group" aria-label="Filter projects"></div>
+<div class="scroll"><table class="grid"><thead><tr class="names"><th>made</th><th>project</th><th>finding</th></tr></thead><tbody>{% for p in all %}<tr><td>{{ p.made }}</td><td><a href="{{ p.url | relative_url }}">{{ p.short }}</a></td><td>{{ p.number }} {{ p.finding }}</td></tr>{% endfor %}</tbody></table></div>
+<h2 id="ask">SQL editor</h2>
+<form class="sql"><label for="q">SQL query</label><textarea id="q" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT made, project, finding
+FROM projects
+ORDER BY made</textarea><div class="run"><button type="submit" class="btn">Run query</button><span role="status" class="msg">{{ all.size }} rows</span></div></form>
+<script type="application/json" id="projects">[{% for p in all %}{"id":{{ p.order }},"made":{{ p.made | jsonify }},"project":{{ p.short | jsonify }},"team_size":{{ p.team_size }},"skills":{{ p.skills | join: ", " | jsonify }},"tools":{{ p.tools | join: ", " | jsonify }},"finding":{{ p.number | append: " " | append: p.finding | jsonify }},"url":{{ p.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</section>
