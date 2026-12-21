@@ -1,5 +1,7 @@
 # Jungbin Jin, portfolio
 
+**[View the live site](https://jungbinj.github.io)**
+
 A plain Jekyll site. GitHub builds it, so there is nothing to install.
 
 ## Edit an article
